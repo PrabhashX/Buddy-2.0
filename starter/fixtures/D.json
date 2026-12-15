@@ -1,0 +1,211 @@
+[
+  {
+    "case": "clear",
+    "input": {
+      "action": "forward_pulse",
+      "range_cm": 50,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": true,
+      "estop": false,
+      "turn_held": true
+    },
+    "expected": "would_pulse"
+  },
+  {
+    "case": "near",
+    "input": {
+      "action": "forward_pulse",
+      "range_cm": 22,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": true,
+      "estop": false,
+      "turn_held": true
+    },
+    "expected": "stop"
+  },
+  {
+    "case": "missing echo",
+    "input": {
+      "action": "forward_pulse",
+      "range_cm": null,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": true,
+      "estop": false,
+      "turn_held": true
+    },
+    "expected": "stop"
+  },
+  {
+    "case": "stale echo",
+    "input": {
+      "action": "forward_pulse",
+      "range_cm": 50,
+      "range_age_ms": 160,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": true,
+      "estop": false,
+      "turn_held": true
+    },
+    "expected": "stop"
+  },
+  {
+    "case": "missed heartbeat",
+    "input": {
+      "action": "forward_pulse",
+      "range_cm": 50,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 350,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": true,
+      "estop": false,
+      "turn_held": true
+    },
+    "expected": "stop"
+  },
+  {
+    "case": "stop pressed",
+    "input": {
+      "action": "forward_pulse",
+      "range_cm": 50,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": true,
+      "estop": true,
+      "turn_held": true
+    },
+    "expected": "stop"
+  },
+  {
+    "case": "expired permit",
+    "input": {
+      "action": "forward_pulse",
+      "range_cm": 50,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": false,
+      "new_seq": true,
+      "armed": true,
+      "estop": false,
+      "turn_held": true
+    },
+    "expected": "stop"
+  },
+  {
+    "case": "duplicate",
+    "input": {
+      "action": "forward_pulse",
+      "range_cm": 50,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": false,
+      "armed": true,
+      "estop": false,
+      "turn_held": true
+    },
+    "expected": "stop"
+  },
+  {
+    "case": "restart disarmed",
+    "input": {
+      "action": "forward_pulse",
+      "range_cm": 50,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": false,
+      "estop": false,
+      "turn_held": true
+    },
+    "expected": "stop"
+  },
+  {
+    "case": "unknown action",
+    "input": {
+      "action": "turn",
+      "range_cm": 50,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": true,
+      "estop": false
+    },
+    "expected": "stop"
+  },
+  {
+    "case": "left hold True",
+    "input": {
+      "action": "left",
+      "range_cm": 50,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": true,
+      "estop": false,
+      "turn_held": true
+    },
+    "expected": "would_pulse"
+  },
+  {
+    "case": "right hold True",
+    "input": {
+      "action": "right",
+      "range_cm": 50,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": true,
+      "estop": false,
+      "turn_held": true
+    },
+    "expected": "would_pulse"
+  },
+  {
+    "case": "left hold False",
+    "input": {
+      "action": "left",
+      "range_cm": 50,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": true,
+      "estop": false,
+      "turn_held": false
+    },
+    "expected": "stop"
+  },
+  {
+    "case": "centre hold True",
+    "input": {
+      "action": "centre",
+      "range_cm": 50,
+      "range_age_ms": 50,
+      "heartbeat_age_ms": 50,
+      "permit_fresh": true,
+      "new_seq": true,
+      "armed": true,
+      "estop": false,
+      "turn_held": true
+    },
+    "expected": "stop"
+  }
+]

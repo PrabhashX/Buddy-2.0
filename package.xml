@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>buddy_robot</name><version>1.4.0</version>
+  <description>Indoor interactive BUDDY robot with local perception and guarded movement.</description>
+  <maintainer email="maintainers@example.invalid">BUDDY project team</maintainer>
+  <license>LicenseRef-BUDDY-Project</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend><exec_depend>std_msgs</exec_depend>
+  <exec_depend>launch</exec_depend><exec_depend>launch_ros</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

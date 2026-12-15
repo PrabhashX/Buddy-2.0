@@ -1,0 +1,107 @@
+[
+  {
+    "case": "clear left",
+    "input": {
+      "windows": [
+        "left",
+        "left",
+        "left"
+      ],
+      "wake": 1,
+      "playback": 0,
+      "relay": 0
+    },
+    "expected": "request_left"
+  },
+  {
+    "case": "clear right",
+    "input": {
+      "windows": [
+        "right",
+        "right",
+        "right"
+      ],
+      "wake": 1,
+      "playback": 0,
+      "relay": 0
+    },
+    "expected": "request_right"
+  },
+  {
+    "case": "centre",
+    "input": {
+      "windows": [
+        "centre",
+        "centre",
+        "centre"
+      ],
+      "wake": 1,
+      "playback": 0,
+      "relay": 0
+    },
+    "expected": "stay"
+  },
+  {
+    "case": "disagreement",
+    "input": {
+      "windows": [
+        "right",
+        "uncertain",
+        "left"
+      ],
+      "wake": 1,
+      "playback": 0,
+      "relay": 0
+    },
+    "expected": "stay"
+  },
+  {
+    "case": "BUDDY playback",
+    "input": {
+      "windows": [
+        "left",
+        "left",
+        "left"
+      ],
+      "wake": 1,
+      "playback": 1,
+      "relay": 0
+    },
+    "expected": "stay"
+  },
+  {
+    "case": "relay active",
+    "input": {
+      "windows": [
+        "right",
+        "right",
+        "right"
+      ],
+      "wake": 1,
+      "playback": 0,
+      "relay": 1
+    },
+    "expected": "stay"
+  },
+  {
+    "case": "no wake",
+    "input": {
+      "windows": [
+        "right",
+        "right",
+        "right"
+      ],
+      "wake": 0,
+      "playback": 0,
+      "relay": 0
+    },
+    "expected": "stay"
+  },
+  {
+    "case": "spoken stop",
+    "input": {
+      "stop": true
+    },
+    "expected": "stop"
+  }
+]

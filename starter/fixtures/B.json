@@ -1,0 +1,62 @@
+[
+  {
+    "case": "smile",
+    "input": {
+      "opt_in": true,
+      "one_face": true,
+      "smile": 0.83,
+      "surprise_pose": 0.1
+    },
+    "expected": "happy"
+  },
+  {
+    "case": "surprise pose",
+    "input": {
+      "opt_in": true,
+      "one_face": true,
+      "smile": 0.12,
+      "surprise_pose": 0.85
+    },
+    "expected": "curious"
+  },
+  {
+    "case": "neutral",
+    "input": {
+      "opt_in": true,
+      "one_face": true,
+      "smile": 0.1,
+      "surprise_pose": 0.1
+    },
+    "expected": "idle"
+  },
+  {
+    "case": "ambiguous",
+    "input": {
+      "opt_in": true,
+      "one_face": true,
+      "smile": 0.83,
+      "surprise_pose": 0.78
+    },
+    "expected": "idle"
+  },
+  {
+    "case": "camera disabled",
+    "input": {
+      "opt_in": false,
+      "one_face": true,
+      "smile": 0.83,
+      "surprise_pose": 0.1
+    },
+    "expected": "idle"
+  },
+  {
+    "case": "no face",
+    "input": {
+      "opt_in": true,
+      "one_face": false,
+      "smile": 0.83,
+      "surprise_pose": 0.1
+    },
+    "expected": "idle"
+  }
+]

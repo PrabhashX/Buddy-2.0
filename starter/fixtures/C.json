@@ -1,0 +1,166 @@
+[
+  {
+    "case": "one response",
+    "input": {
+      "sequence": [
+        "open_turn",
+        "thumb_up",
+        "thumb_up"
+      ]
+    },
+    "expected": [
+      "reward"
+    ]
+  },
+  {
+    "case": "out of turn",
+    "input": {
+      "sequence": [
+        "thumb_up"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "case": "release then second turn",
+    "input": {
+      "sequence": [
+        "open_turn",
+        "thumb_up",
+        "open_turn",
+        "thumb_up",
+        "none",
+        "thumb_up"
+      ]
+    },
+    "expected": [
+      "reward",
+      "reward"
+    ]
+  },
+  {
+    "case": "stop at any time",
+    "input": {
+      "sequence": [
+        "open_palm"
+      ]
+    },
+    "expected": [
+      "stop"
+    ]
+  },
+  {
+    "case": "stop closes turn",
+    "input": {
+      "sequence": [
+        "open_turn",
+        "open_palm",
+        "thumb_up"
+      ]
+    },
+    "expected": [
+      "stop"
+    ]
+  },
+  {
+    "case": "normal",
+    "input": {
+      "intent": "story",
+      "online": true,
+      "delay_ms": 650,
+      "valid_story": true
+    },
+    "expected": "generated_story"
+  },
+  {
+    "case": "late",
+    "input": {
+      "intent": "story",
+      "online": true,
+      "delay_ms": 4800,
+      "valid_story": true
+    },
+    "expected": "local_story"
+  },
+  {
+    "case": "offline",
+    "input": {
+      "intent": "story",
+      "online": false,
+      "delay_ms": 650,
+      "valid_story": true
+    },
+    "expected": "local_story"
+  },
+  {
+    "case": "invalid response",
+    "input": {
+      "intent": "story",
+      "online": true,
+      "delay_ms": 650,
+      "valid_story": false
+    },
+    "expected": "local_story"
+  },
+  {
+    "case": "priority stop during outage",
+    "input": {
+      "intent": "stop",
+      "online": false,
+      "delay_ms": 650,
+      "valid_story": true
+    },
+    "expected": "stop"
+  },
+  {
+    "case": "full match",
+    "input": {
+      "secret": [
+        "thumb",
+        "victory",
+        "fist"
+      ],
+      "answer": [
+        "thumb",
+        "victory",
+        "fist"
+      ],
+      "mode": "targeted"
+    },
+    "expected": "delivered"
+  },
+  {
+    "case": "middle miss",
+    "input": {
+      "secret": [
+        "thumb",
+        "victory",
+        "fist"
+      ],
+      "answer": [
+        "thumb",
+        "thumb",
+        "fist"
+      ],
+      "mode": "targeted"
+    },
+    "expected": "repeat_clue_2"
+  },
+  {
+    "case": "full story",
+    "input": {
+      "secret": [
+        "thumb",
+        "victory",
+        "fist"
+      ],
+      "answer": [
+        "thumb",
+        "thumb",
+        "fist"
+      ],
+      "mode": "full"
+    },
+    "expected": "repeat_all"
+  }
+]
